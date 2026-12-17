@@ -1,0 +1,603 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cosmos-950: #050812;
+  --color-cosmos-900: #090F1E;
+  --color-cosmos-850: #101A2D;
+  --color-cosmos-border: #24334A;
+  --color-cosmos-text: #F1F5FC;
+  --color-cosmos-muted: #9BAAC0;
+  --color-cosmos-blue: #65C7FF;
+  --color-cosmos-teal: #55E6D0;
+  --color-cosmos-gold: #F5C76A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    overflow-x: hidden;
+    background-color: #050812;
+    color: #F1F5FC;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: transparent;
+    color: #F1F5FC;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes stellaris-galaxy-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stellaris-star-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, -6px, 0);
+  }
+}
+
+@keyframes stellaris-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes stellaris-intro-star {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+@keyframes stellaris-gateway-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes stellaris-eclipse-breathe {
+  0%, 100% {
+    opacity: 0.84;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes stellaris-eclipse-prominence {
+  0%, 100% {
+    opacity: 0.56;
+    transform: scale(0.98) rotate(0deg);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.03) rotate(4deg);
+  }
+}
+
+@keyframes stellaris-eclipse-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stellaris-scroll-cue {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.animate-galaxy-spin {
+  animation: stellaris-galaxy-spin 70s linear infinite;
+}
+
+.animate-galaxy-spin-medium {
+  animation: stellaris-galaxy-spin 36s linear infinite;
+}
+
+.animate-star-drift {
+  animation: stellaris-star-drift 18s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: stellaris-twinkle 4.5s ease-in-out infinite;
+}
+
+.animate-intro-star {
+  animation: stellaris-intro-star 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gateway-twinkle {
+  animation: stellaris-gateway-twinkle 5.5s ease-in-out infinite;
+}
+
+.animate-eclipse-breathe {
+  animation: stellaris-eclipse-breathe 9s ease-in-out infinite;
+}
+
+.animate-eclipse-prominence {
+  animation: stellaris-eclipse-prominence 11s ease-in-out infinite;
+}
+
+.animate-eclipse-spin {
+  animation: stellaris-eclipse-spin 52s linear infinite;
+}
+
+.animate-eclipse-spin-slow {
+  animation: stellaris-eclipse-spin 74s linear infinite reverse;
+}
+
+.animate-scroll-cue {
+  animation: stellaris-scroll-cue 2.2s ease-in-out infinite;
+}
+
+/* Адаптивное позиционирование затмения и логотипа заставки STELLARIS */
+.intro-eclipse-anchor {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.intro-eclipse-disc {
+  width: clamp(148px, 24vmin, 300px);
+  height: clamp(148px, 24vmin, 300px);
+}
+
+.intro-hero-anchor {
+  position: absolute;
+  top: 63%;
+  left: 50%;
+  width: 100%;
+  max-width: 48rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+@media (max-height: 520px) {
+  .intro-eclipse-anchor {
+    top: 23%;
+  }
+
+  .intro-eclipse-disc {
+    width: clamp(86px, 23vh, 132px);
+    height: clamp(86px, 23vh, 132px);
+  }
+
+  .intro-hero-anchor {
+    top: 65%;
+  }
+
+  .intro-hero-title {
+    font-size: clamp(1.5rem, 6.5vh, 2.5rem);
+  }
+
+  .intro-hero-slot {
+    margin-top: 0.85rem;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-galaxy-spin,
+  .animate-galaxy-spin-medium,
+  .animate-star-drift,
+  .animate-twinkle,
+  .animate-intro-star,
+  .animate-gateway-twinkle,
+  .animate-eclipse-breathe,
+  .animate-eclipse-prominence,
+  .animate-eclipse-spin,
+  .animate-eclipse-spin-slow,
+  .animate-scroll-cue {
+    animation: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Cursor Spotlight для карточек STELLARIS */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight-card > *:not(.absolute) {
+  position: relative;
+  z-index: 2;
+}
+
+.spotlight-card > .absolute {
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card::before,
+  .spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--spotlight-opacity, 0);
+    transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity;
+  }
+
+  .spotlight-card::before {
+    z-index: 1;
+    background: radial-gradient(
+      420px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      rgba(101, 199, 255, 0.13),
+      rgba(85, 230, 208, 0.065) 42%,
+      transparent 72%
+    );
+  }
+
+  .spotlight-card::after {
+    z-index: 3;
+    padding: 1.5px;
+    background: radial-gradient(
+      260px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      rgba(101, 199, 255, 0.78),
+      rgba(85, 230, 208, 0.48) 45%,
+      transparent 75%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card::before,
+  .spotlight-card::after {
+    display: none !important;
+  }
+}
+
+/* Meteor Cursor для десктопов с точным указателем */
+@media (hover: hover) and (pointer: fine) {
+  html.meteor-cursor-active,
+  html.meteor-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+.meteor-impacts-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  z-index: 69;
+}
+
+.meteor-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 70;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.meteor-cursor__body {
+  position: relative;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.meteor-cursor__tail {
+  position: absolute;
+  top: -9px;
+  right: 1px;
+  width: 58px;
+  height: 18px;
+  transform-origin: right center;
+  transform: scaleX(0.2);
+  opacity: 0;
+  pointer-events: none;
+  filter: blur(0.6px);
+  will-change: transform, opacity;
+}
+
+.meteor-cursor__aura {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(101, 199, 255, 0.34) 0%,
+    rgba(85, 230, 208, 0.16) 50%,
+    transparent 74%
+  );
+  filter: blur(3px);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease,
+    background 220ms ease;
+}
+
+.meteor-cursor__core {
+  position: absolute;
+  top: -5.5px;
+  left: -5.5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 38% 36%,
+    #F1F5FC 0%,
+    #65C7FF 48%,
+    #55E6D0 100%
+  );
+  box-shadow:
+    0 0 10px rgba(101, 199, 255, 0.72),
+    0 0 18px rgba(85, 230, 208, 0.35);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease;
+}
+
+.meteor-cursor[data-interactive="true"] .meteor-cursor__aura {
+  transform: scale(1.38);
+  background: radial-gradient(
+    circle,
+    rgba(85, 230, 208, 0.44) 0%,
+    rgba(101, 199, 255, 0.24) 52%,
+    transparent 76%
+  );
+}
+
+.meteor-cursor[data-interactive="true"] .meteor-cursor__core {
+  transform: scale(1.18);
+  box-shadow:
+    0 0 14px rgba(85, 230, 208, 0.85),
+    0 0 22px rgba(101, 199, 255, 0.5);
+}
+
+/* Эффект столкновения метеорита при левом клике */
+.meteor-impact {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.meteor-impact__flash {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(241, 245, 252, 0.92) 0%,
+    rgba(245, 199, 106, 0.72) 40%,
+    rgba(101, 199, 255, 0.35) 70%,
+    transparent 100%
+  );
+  animation: meteor-impact-flash 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.meteor-impact__wave {
+  position: absolute;
+  top: calc(var(--impact-size, 44px) / -2);
+  left: calc(var(--impact-size, 44px) / -2);
+  width: var(--impact-size, 44px);
+  height: var(--impact-size, 44px);
+  border-radius: 9999px;
+  border: 1.5px solid rgba(101, 199, 255, 0.78);
+  box-shadow:
+    0 0 12px rgba(85, 230, 208, 0.35),
+    inset 0 0 8px rgba(245, 199, 106, 0.2);
+  animation: meteor-impact-wave 410ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.meteor-impact__spark {
+  position: absolute;
+  top: -1.5px;
+  left: -1.5px;
+  border-radius: 9999px;
+  animation: meteor-impact-spark 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes meteor-impact-flash {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.35);
+  }
+  45% {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes meteor-impact-wave {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.22);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes meteor-impact-spark {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--spark-x, 18px), var(--spark-y, 18px), 0) scale(0.25);
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .meteor-cursor,
+  .meteor-impacts-layer {
+    display: none !important;
+  }
+
+  html.meteor-cursor-active,
+  html.meteor-cursor-active * {
+    cursor: auto !important;
+  }
+}
+
+/* Анимации режима «Путешествие по планетам» */
+@keyframes stellaris-flight-rush {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes stellaris-panel-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-flight-rush {
+  animation: stellaris-flight-rush 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-explorer-panel {
+  animation: stellaris-panel-reveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Микропереходы раздела «Чёрные дыры» (только opacity и transform) */
+@keyframes stellaris-bh-card-fade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stellaris-bh-fullscreen-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-bh-card {
+  animation: stellaris-bh-card-fade 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bh-fullscreen {
+  animation: stellaris-bh-fullscreen-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flight-rush,
+  .animate-explorer-panel,
+  .animate-bh-card,
+  .animate-bh-fullscreen {
+    animation: none !important;
+  }
+}
+
+
+
+

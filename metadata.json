@@ -1,0 +1,6 @@
+{
+  "name": "STELLARIS — ВСЕЛЕННАЯ БЕЗ ГРАНИЦ",
+  "description": "Интерактивное цифровое путешествие по космосу: 3D-модели планет, чёрные дыры с гравитационным линзированием, звёзды и галактики.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
